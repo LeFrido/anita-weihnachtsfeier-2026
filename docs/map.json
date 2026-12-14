@@ -5045,9 +5045,9 @@
      "rotation": 0,
      "visible": true,
      "x": 128,
-     "y": 224,
+     "y": 288,
      "width": 512,
-     "height": 224,
+     "height": 160,
      "properties": [
       {
        "name": "jitsiRoom",
@@ -5204,6 +5204,45 @@
        "name": "silent",
        "type": "bool",
        "value": true
+      }
+     ]
+    },
+    {
+     "class": "area",
+     "type": "area",
+     "id": 7,
+     "name": "rueckblick",
+     "rotation": 0,
+     "visible": true,
+     "x": 160,
+     "y": 224,
+     "width": 448,
+     "height": 64,
+     "properties": [
+      {
+       "name": "openWebsite",
+       "type": "string",
+       "value": "https://lefrido.github.io/anita-weihnachtsfeier-2026/rueckblick-2026.html"
+      },
+      {
+       "name": "openWebsiteTrigger",
+       "type": "string",
+       "value": "onaction"
+      },
+      {
+       "name": "openWebsiteTriggerMessage",
+       "type": "string",
+       "value": "Leertaste: Rückblick 2026 auf der Leinwand öffnen"
+      },
+      {
+       "name": "openWebsiteWidth",
+       "type": "int",
+       "value": 70
+      },
+      {
+       "name": "openWebsitePolicy",
+       "type": "string",
+       "value": "fullscreen"
       }
      ]
     },

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anita – Rückblick 2026</title>
+<style>
+  @font-face { font-family: 'IvyOra Display'; src: url('fonts/IvyOraDisplay-Regular.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'IvyOra Display'; src: url('fonts/IvyOraDisplay-Thin.woff2') format('woff2'); font-weight: 100; }
+  @font-face { font-family: 'Work Sans'; src: url('fonts/WorkSans-VariableFont_wght.ttf') format('truetype'); font-weight: 100 900; }
+  :root { --navy:#001935; --navy90:#20344C; --navy60:#8A9199; --navy40:#C9CFD3; --navy30:#E6E8EA; --orange:#ff4f17; --orange40:#FEDAC5; --shell:#F4F4F4; --warm40:#F2EFE8; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--shell); color: var(--navy); font-family: 'Work Sans', sans-serif; font-weight: 300; overflow: hidden; }
+  .deck { position: relative; height: 100%; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; padding: clamp(20px, 4vw, 80px); }
+  .slide.active { display: flex; }
+  .slide.navy { background: var(--navy); color: var(--shell); }
+  .slide.orange { background: var(--orange); color: var(--shell); }
+  .top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; letter-spacing: .012em; font-weight: 600; }
+  .top .logo { height: 28px; }
+  .top .logo.light { filter: brightness(0) invert(1); }
+  .slide.shell .top .logo { filter: none; }
+  .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 1100px; }
+  .kicker { font-size: clamp(14px, 1.4vw, 18px); font-weight: 600; letter-spacing: .012em; margin-bottom: 16px; }
+  .shell .kicker { color: var(--orange); }
+  .navy .kicker { color: var(--orange); }
+  .orange .kicker { color: var(--navy); }
+  h1 { font-family: 'IvyOra Display', serif; font-weight: 100; font-size: clamp(36px, 6.5vw, 96px); line-height: 1.02; margin: 0 0 20px; }
+  h1 strong { font-weight: 400; }
+  .num { font-family: 'IvyOra Display', serif; font-weight: 400; font-size: clamp(64px, 14vw, 220px); line-height: .95; margin: 0 0 12px; }
+  .shell .num { color: var(--orange); }
+  p.lead { font-size: clamp(16px, 1.8vw, 26px); line-height: 1.5; margin: 0; max-width: 820px; }
+  p.lead + p.lead { margin-top: 12px; }
+  ul.list { font-size: clamp(16px, 1.8vw, 24px); line-height: 1.5; padding-left: 0; list-style: none; margin: 0; max-width: 900px; }
+  ul.list li { padding: 8px 0 8px 20px; border-left: 4px solid var(--orange); margin-bottom: 8px; }
+  .orange ul.list li { border-left-color: var(--navy); }
+  .bottom { display: flex; justify-content: space-between; align-items: flex-end; font-size: 14px; }
+  .bar { height: 4px; background: var(--navy30); position: absolute; left: 0; right: 0; bottom: 0; }
+  .navy .bar { background: var(--navy90); }
+  .orange .bar { background: var(--orange40); }
+  .bar i { display: block; height: 100%; background: var(--orange); }
+  .orange .bar i { background: var(--navy); }
+  .nav { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 4px; }
+  .nav button { width: 40px; height: 40px; border: 1px solid var(--navy); background: var(--shell); color: var(--navy); font: 600 16px 'Work Sans', sans-serif; border-radius: 0; cursor: pointer; }
+  .nav button:hover { background: var(--navy30); }
+  .hint { position: fixed; left: 20px; bottom: 28px; font-size: 12px; color: var(--navy60); }
+  .navy .hint, .orange .hint { color: inherit; opacity: .7; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck"></div>
+<div class="nav"><button id="prev" aria-label="Zurück">‹</button><button id="next" aria-label="Weiter">›</button></div>
+<script>
+/*SLIDES*/
+const SLIDES = [
+  { tone: 'navy', kicker: 'Anita Legal · Weihnachtsfeier 2026', title: 'Rückblick <strong>2026</strong>', lead: ['Zwölf Monate, zwölf Stationen. Was wir zusammen geschafft haben.'], foot: 'Quelle: Jour-Fixe-Protokolle 2026' },
+  { kicker: 'Januar', title: 'Thomson Reuters <strong>unterschreibt</strong>', lead: ['Vertrag unterzeichnet und bezahlt, wöchentliche Calls mit dem Produkt- und Technikteam. Im Mai der Go-live, im Juni der Partner Summit in London: Thomson Reuters will Anita als Partner für den deutschen Markt.'], foot: 'JF 09.01., 22.05., 05.06.' },
+  { tone: 'navy', kicker: 'Januar · Februar', title: '„Offene Urteile“ in <strong>Tagesschau und Tagesthemen</strong>', lead: ['Die Berichterstattung bringt in einer Woche 361 neue Test-Accounts und einen Suchrekord nach dem anderen: 180, 340, 656 Suchen pro Woche. Anita Public überholt die ADB.'], foot: 'JF 16.01., 26.01., 06.02., 12.02.' },
+  { kicker: '30. Januar', title: 'Die Anita API geht <strong>live</strong>', lead: ['Jupus integriert die Suche und wird erster API-Kunde, User Rights und Thomson Reuters folgen. Im November zahlt der zweite API-Kunde aus der Pipeline, am 11. Dezember gehen MCP-Server und API V2 live.'], foot: 'JF 30.01., 06.03., 20.11., 11.12.' },
+  { tone: 'orange', kicker: 'Februar bis heute', num: '1,4 Mio.', title: 'Gerichtsentscheidungen im <strong>Korpus</strong>', lead: ['Alle Gerichts-Crawler fertig: BGH, CURIA, EUIPO, Länder. Im Februar 734.804 Entscheidungen, heute 1,4 Millionen. Dazu Gesetze, Websuche und ein mehrsprachiger Scraper.'], foot: 'JF 06.02., 12.02., 23.10.' },
+  { kicker: 'März', title: 'Von 20 auf <strong>106 zahlende Kunden</strong> in unter zwei Monaten', lead: ['Nur zwei Kündigungen, Woche-1-Retention um 40 Prozent gegen 7 Prozent Branchenbenchmark. Und am 6. März der erste eigene Legal-Tech-Stammtisch mit rund 30 Gästen: Location, Catering und Marke gelobt, viele testen das Tool.'], foot: 'JF 20.02., 06.03., 20.03.' },
+  { tone: 'navy', kicker: 'Mai · Juni', title: 'Anita auf der <strong>Messe</strong>', lead: ['Eigener Stand beim Kölner Anwaltstag und in Mannheim, 30.000 angereicherte Kontakte in der Kampagne davor. Launch mit e-fellows: 140 Studierende und 14 Alumni an Bord, im Mai schon 215 Nutzer.'], foot: 'JF 08.05., 22.05., 29.05.' },
+  { kicker: 'Juni · Juli', title: 'Roche, Uni Marburg, <strong>Sächsischer Anwaltsverein</strong>', lead: ['Roche nimmt die Jahreslizenzen an, die Uni Marburg wird Kunde und erhöht bis Dezember auf 120 Lizenzen, die Uni Hannover testet mit 37 Studierenden. Kooperation mit dem Sächsischen Anwaltsverein abgeschlossen.'], foot: 'JF 26.06., 03.07., 23.10., 04.12.' },
+  { tone: 'orange', kicker: 'Juli · August', num: '−60 %', title: 'Suchkosten, bei <strong>besserer Qualität</strong>', lead: ['Anita Private Stage 1 live, Deep Research unter einer Minute, agentische Suche in rund 40 Sekunden. Zweistufiges Reranking und neue Modelle machen die Suche 1,6 Sekunden schneller. Zitatquote im Admin-Dashboard: 90 Prozent.'], foot: 'JF 03.07., 07.08., 14.08.' },
+  { kicker: '25. September, 4:02 Uhr', num: '15.000', title: '<strong>Nutzer</strong>', lead: ['303 Kunden, fast 300 zahlende in 30 Tagen ohne Kündigung. Soldan-Reseller live, Handelsregistereintrag nach Onlinebeurkundung, und die Justiz NRW nimmt den Testbetrieb auf.'], foot: 'JF 11.09., 18.09., 25.09.' },
+  { tone: 'navy', kicker: 'Oktober · November', title: 'Auf der <strong>Bühne</strong>', lead: ['Til vor dem Rechtskomitee der Deutsch-Russischen Handelskammer und auf der GfDR-Tagung in Hagen. Frederik auf der Slush, in der Delegation des Bundesministeriums für Digitalisierung, mit zwölf Investorenterminen. Layerwise zeigt Anita auf den eigenen Pitch-Folien.'], foot: 'JF 09.10., 15.10., 13.11., 20.11.' },
+  { kicker: 'November', title: 'Anwaltverlag, Linkup und ein <strong>Nutzungsrekord</strong>', lead: ['Partnerschaft „Anita Literatur“ mit dem Anwaltverlag verhandelt, Linkup-Vertrag unterschrieben, Websuche V1 live. In einer Woche 2.034 Suchen in Anita Public, 320 aktive Nutzer, ADB-Suchen plus 40 Prozent. Im Benchmark der HTW Berlin liegt Anita vorn.'], foot: 'JF 13.11., 20.11., 27.11.' },
+  { tone: 'orange', kicker: 'Dezember', num: '0,006 %', title: '<strong>Fehlerrate</strong>', lead: ['Releases pro Woche von 11,5 auf 34,2, Testabdeckung 86 Prozent im Backend und 76 im Frontend, null offene Pull Requests. 478 Konten auf der neuen App, Microsoft- und LinkedIn-Login, ADB-Beta beendet und für alle frei.'], foot: 'JF 30.10., 04.12., 11.12.' },
+  { tone: 'navy', kicker: 'Januar gegen Dezember', title: 'Das Jahr in <strong>Zahlen</strong>', list: ['Aktive Abos: 28 → 329', 'Monatsumsatz Anita Public: 768 € → 19.231 €', 'Entscheidungen im Korpus: 735.000 → 1,4 Mio.', 'Suchen pro Woche: 180 → 2.034', 'Zahlende Kunden gesamt: 20 → über 600'], foot: 'JF 16.01., 30.01., 06.02., 31.07., 27.11., 04.12.' },
+  { kicker: '2027', title: 'Was kommt: <strong>Startup Insider, Betahaus, Anita International</strong>', lead: ['Live-Interview im Podcast Startup Insider im Februar, gemeinsame Veranstaltung mit iManage im Betahaus am 29. April, neue Website mit 60 Landingpages, Anita International für die Schweiz.'], foot: 'JF 09.10., 04.12., 11.12.' },
+  { tone: 'orange', title: '<strong>Danke</strong>, Team.', lead: ['Til, Frederik, Jannis, Alina, Julia, Sören. Jetzt: am Baum steht der Wunschzettel 2027, ein Wunsch pro Person.'], foot: 'Weihnachtsfeier 2026' },
+];
+/*/SLIDES*/
+const deck = document.getElementById('deck');
+const LOGO = 'anita-logo.svg';
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+SLIDES.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.className = 'slide ' + (s.tone || 'shell');
+  const pct = Math.round(((i + 1) / SLIDES.length) * 100);
+  let mid = '';
+  if (s.kicker) mid += `<div class="kicker">${esc(s.kicker)}</div>`;
+  if (s.num) mid += `<div class="num">${esc(s.num)}</div>`;
+  if (s.title) mid += `<h1>${s.title}</h1>`;
+  if (s.lead) mid += s.lead.map(t => `<p class="lead">${t}</p>`).join('');
+  if (s.list) mid += `<ul class="list">${s.list.map(t => `<li>${t}</li>`).join('')}</ul>`;
+  el.innerHTML = `<div class="top"><img class="logo ${s.tone && s.tone !== 'shell' ? 'light' : ''}" src="${LOGO}" alt="Anita"><span>Rückblick 2026</span></div>
+    <div class="mid">${mid}</div>
+    <div class="bottom"><span>${s.foot ? esc(s.foot) : ''}</span><span>${i + 1} / ${SLIDES.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="hint">Pfeiltasten oder Klick: weiter</div>`;
+  deck.appendChild(el);
+});
+let cur = Math.max(0, Math.min(SLIDES.length - 1, parseInt(location.hash.slice(1) || '0', 10) || 0));
+function show(n) {
+  cur = (n + SLIDES.length) % SLIDES.length;
+  document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === cur));
+  history.replaceState(null, '', '#' + cur);
+}
+document.getElementById('next').onclick = e => { e.stopPropagation(); show(cur + 1); };
+document.getElementById('prev').onclick = e => { e.stopPropagation(); show(cur - 1); };
+deck.addEventListener('click', e => { show(e.clientX < innerWidth / 3 ? cur - 1 : cur + 1); });
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  if (e.key === 'Home') show(0);
+  if (e.key === 'End') show(SLIDES.length - 1);
+});
+let tx = null;
+addEventListener('touchstart', e => tx = e.touches[0].clientX);
+addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(dx < 0 ? cur + 1 : cur - 1); tx = null; });
+show(cur);
+</script>
+</body>
+</html>

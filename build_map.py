@@ -421,6 +421,7 @@ start_tiles = [(tx, ty) for tx in range(22, 26) for ty in range(28, 30)]
 # --- Area-Objekte (WorkAdventure) --------------------------------------------------
 YT = "https://www.youtube.com/embed/zolDDUCSY-8?autoplay=1"
 # Gemeinsames Excalidraw-Board (Live-Sitzung, am 14.12.2026 angelegt)
+RUECKBLICK = "https://lefrido.github.io/anita-weihnachtsfeier-2026/rueckblick-2026.html"
 BOARD = "https://excalidraw.com/#room=9f58dc64a1f61de89fc1,YIPyt3R9ArgXwRn3j4TLuw"
 
 
@@ -439,7 +440,7 @@ def area(oid, name, tx0, ty0, tx1, ty1, props):
 
 
 areas = [
-    area(1, "buehne", 4, 7, 20, 14, [
+    area(1, "buehne", 4, 9, 20, 14, [
         prop("jitsiRoom", "anita-weihnachtsfeier-2026-buehne"),
         prop("jitsiTrigger", "onaction"),
         prop("jitsiTriggerMessage", "Leertaste: Bühne betreten – Videorunde mit allen"),
@@ -467,6 +468,13 @@ areas = [
         prop("openWebsitePolicy", "autoplay; fullscreen"),
     ]),
     area(5, "ruhe-ecke", 30, 26, 38, 30, [prop("silent", True)]),
+    area(7, "rueckblick", 5, 7, 19, 9, [
+        prop("openWebsite", RUECKBLICK),
+        prop("openWebsiteTrigger", "onaction"),
+        prop("openWebsiteTriggerMessage", "Leertaste: Rückblick 2026 auf der Leinwand öffnen"),
+        prop("openWebsiteWidth", 70, "int"),
+        prop("openWebsitePolicy", "fullscreen"),
+    ]),
     area(6, "wunschzettel", 19, 12, 26, 15, [
         prop("openWebsite", BOARD),
         prop("openWebsiteTrigger", "onaction"),

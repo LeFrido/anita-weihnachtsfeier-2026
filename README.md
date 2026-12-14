@@ -30,6 +30,7 @@ Der Pfad `_/global/` ist die „Public URL“ von WorkAdventure: kein Konto nöt
 | Zone | Mechanik |
 | --- | --- |
 | Bühne | Jitsi-Raum `anita-weihnachtsfeier-2026-buehne`, Leertaste zum Betreten |
+| Leinwand (oberer Bühnenrand) | `openWebsite` auf `rueckblick-2026.html`, Folien mit Pfeiltasten |
 | Glühweinbar, Lounge, Tanzfläche | normale Nähe-Gesprächsblasen |
 | Spiele-Ecke | `openWebsite` skribbl.io und codenames.game (Leertaste am Tisch) |
 | Jukebox | YouTube-Einbettung (Weihnachts-Jazz), Leertaste |
