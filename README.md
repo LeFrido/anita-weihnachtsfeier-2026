@@ -34,5 +34,6 @@ Der Pfad `_/global/` ist die „Public URL“ von WorkAdventure: kein Konto nöt
 | Spiele-Ecke | `openWebsite` skribbl.io und codenames.game (Leertaste am Tisch) |
 | Jukebox | YouTube-Einbettung (Weihnachts-Jazz), Leertaste |
 | Ruhe-Ecke | `silent` – kein Mikrofon |
+| Wunschzettel 2027 (am Baum) | `openWebsite` auf ein gemeinsames Excalidraw-Board, Leertaste |
 
 Die Karte besteht den Schema-Check von `@workadventure/tiled-map-type-guard` (geprüft am 14.12.2026).

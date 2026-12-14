@@ -365,7 +365,7 @@ christmas_tree(21, 7)
 gift(20 * T + 6, 12 * T + 8, ORANGE, NAVY)
 gift(24 * T + 4, 12 * T + 10, NAVY, ORANGE, 16)
 gift(21 * T + 14, 12 * T + 14, SKY, SHELL, 14)
-sign(20 * T + 2, 13 * T + 6, "Wichtel-Ecke", "Geschenke-Übergabe", w=150)
+sign(19 * T + 10, 13 * T + 6, "Wunschzettel 2027", "Leertaste: ein Wunsch fürs Team aufs Board", w=300)
 
 # Glühweinbar oben rechts
 shelf(30, 7, 43)
@@ -420,6 +420,8 @@ start_tiles = [(tx, ty) for tx in range(22, 26) for ty in range(28, 30)]
 
 # --- Area-Objekte (WorkAdventure) --------------------------------------------------
 YT = "https://www.youtube.com/embed/zolDDUCSY-8?autoplay=1"
+# Gemeinsames Excalidraw-Board (Live-Sitzung, am 14.12.2026 angelegt)
+BOARD = "https://excalidraw.com/#room=9f58dc64a1f61de89fc1,YIPyt3R9ArgXwRn3j4TLuw"
 
 
 def prop(name, value, typ=None):
@@ -465,6 +467,12 @@ areas = [
         prop("openWebsitePolicy", "autoplay; fullscreen"),
     ]),
     area(5, "ruhe-ecke", 30, 26, 38, 30, [prop("silent", True)]),
+    area(6, "wunschzettel", 19, 12, 26, 15, [
+        prop("openWebsite", BOARD),
+        prop("openWebsiteTrigger", "onaction"),
+        prop("openWebsiteTriggerMessage", "Leertaste: Wunschzettel 2027 öffnen – ein Wunsch pro Person"),
+        prop("openWebsiteWidth", 60, "int"),
+    ]),
 ]
 
 # --- Tilesets bauen -------------------------------------------------------------
